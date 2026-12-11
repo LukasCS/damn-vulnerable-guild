@@ -1,0 +1,67 @@
+{
+  "semgrep_version": "1.189.0",
+  "rules": 10,
+  "holes_marked": 11,
+  "holes_flagged": 11,
+  "findings_in_fixed_build": 0,
+  "unexpected_findings": 0,
+  "scan_seconds": 1.5,
+  "findings": [
+    {
+      "path": "guild/common.py",
+      "line": 66,
+      "rule": "dvg-weak-password-hash"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 23,
+      "rule": "dvg-hardcoded-secret-key"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 46,
+      "rule": "dvg-weak-password-hash"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 53,
+      "rule": "dvg-open-redirect"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 67,
+      "rule": "dvg-sql-injection"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 85,
+      "rule": "dvg-xss-markup"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 97,
+      "rule": "dvg-ssti"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 108,
+      "rule": "dvg-path-traversal"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 116,
+      "rule": "dvg-command-injection"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 122,
+      "rule": "dvg-unsafe-deserialization"
+    },
+    {
+      "path": "guild/vulnerable.py",
+      "line": 126,
+      "rule": "dvg-idor-missing-owner-check"
+    }
+  ],
+  "missed": []
+}

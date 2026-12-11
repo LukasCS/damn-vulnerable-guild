@@ -1,0 +1,18 @@
+rules:
+  - id: dvg-path-traversal
+    message: >-
+      A file path is built from request data and sent with send_file or
+      open(). Use send_from_directory, which refuses paths that leave the folder.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-22", writeup: writeups/05-path-traversal.md}
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$PART.get(...)
+      - pattern: flask.request.$PART[...]
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: flask.send_file($P, ...)
+              - pattern-inside: open($P, ...)
+          - pattern: $P

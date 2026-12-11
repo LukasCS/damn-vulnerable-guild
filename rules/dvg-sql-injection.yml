@@ -1,0 +1,18 @@
+rules:
+  - id: dvg-sql-injection
+    message: >-
+      SQL text is built from request data. Pass the value as a ? parameter
+      instead of putting it inside the string.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-89", writeup: writeups/01-sql-injection.md}
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$PART.get(...)
+      - pattern: flask.request.$PART[...]
+    pattern-sinks:
+      - patterns:
+          - pattern-inside: $DB.execute($SQL, ...)
+          - pattern: $SQL
+          - pattern-not: |
+              "..."

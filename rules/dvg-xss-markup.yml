@@ -1,0 +1,14 @@
+rules:
+  - id: dvg-xss-markup
+    message: >-
+      Markup() marks text as safe HTML, but this text is built at run time.
+      Use Markup("...{}...").format(value), which escapes each value.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-79", writeup: writeups/03-stored-xss.md}
+    patterns:
+      - pattern-either:
+          - pattern: markupsafe.Markup($X)
+          - pattern: flask.Markup($X)
+      - pattern-not: markupsafe.Markup("...")
+      - pattern-not: flask.Markup("...")

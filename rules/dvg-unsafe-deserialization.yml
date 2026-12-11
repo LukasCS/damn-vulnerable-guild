@@ -1,0 +1,12 @@
+rules:
+  - id: dvg-unsafe-deserialization
+    message: >-
+      pickle can run code while it loads. Never unpickle data that came from
+      a user; use JSON for save files.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-502", writeup: writeups/07-unsafe-deserialization.md}
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load($X)

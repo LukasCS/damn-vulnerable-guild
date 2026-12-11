@@ -1,0 +1,19 @@
+rules:
+  - id: dvg-open-redirect
+    message: >-
+      The redirect target comes from the request, so a link to this site can
+      send people to another site. Allow only paths on this site.
+    severity: WARNING
+    languages: [python]
+    metadata: {cwe: "CWE-601", writeup: writeups/09-open-redirect.md}
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$PART.get(...)
+      - pattern: flask.request.$PART[...]
+    pattern-sanitizers:
+      - pattern: safe_next(...)
+      - pattern: flask.url_for(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-inside: flask.redirect($T, ...)
+          - pattern: $T

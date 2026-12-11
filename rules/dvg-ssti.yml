@@ -1,0 +1,11 @@
+rules:
+  - id: dvg-ssti
+    message: >-
+      The template text itself is built at run time, so user input can run
+      template code. Keep the template fixed and pass values as arguments.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-1336", writeup: writeups/04-template-injection.md}
+    patterns:
+      - pattern: flask.render_template_string($T, ...)
+      - pattern-not: flask.render_template_string("...", ...)

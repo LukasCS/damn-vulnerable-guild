@@ -1,0 +1,14 @@
+rules:
+  - id: dvg-command-injection
+    message: >-
+      A shell runs a command line built at run time. Pass a list of
+      arguments and leave shell off.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-78", writeup: writeups/06-command-injection.md}
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$FN($CMD, ..., shell=True, ...)
+          - pattern: os.system($CMD)
+      - pattern-not: subprocess.$FN("...", ...)
+      - pattern-not: os.system("...")

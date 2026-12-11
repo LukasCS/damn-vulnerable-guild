@@ -1,0 +1,20 @@
+rules:
+  - id: dvg-idor-missing-owner-check
+    message: >-
+      This route takes a user_id from the URL but never calls
+      require_owner(), so any logged-in player can read another player's data.
+    severity: ERROR
+    languages: [python]
+    metadata: {cwe: "CWE-639", writeup: writeups/10-idor.md}
+    patterns:
+      - pattern: |
+          @$APP.route(...)
+          def $F(..., user_id, ...):
+              ...
+      - pattern-not: |
+          @$APP.route(...)
+          def $F(..., user_id, ...):
+              ...
+              require_owner(..., user_id, ...)
+              ...
+      - focus-metavariable: $F
