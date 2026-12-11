@@ -5,7 +5,7 @@
   "holes_flagged": 11,
   "findings_in_fixed_build": 0,
   "unexpected_findings": 0,
-  "scan_seconds": 1.5,
+  "scan_seconds": 1.7,
   "findings": [
     {
       "path": "guild/common.py",

@@ -38,7 +38,7 @@ save run `echo`, and the XSS payload is an `alert`.
 
 ## Measured results
 
-From `python tools/check.py` on a 4-core Linux machine with Python 3.13,
+From `python tools/check.py` on 2026-12-11 in the `python:3.13` Docker image on a Windows laptop, with
 Flask 3.1.3 and Semgrep 1.189.0 (`results/exploits.json`,
 `results/semgrep.json`):
 
@@ -49,9 +49,8 @@ Flask 3.1.3 and Semgrep 1.189.0 (`results/exploits.json`,
 
 - Semgrep rule tests: 10 of 10 rule files pass (`semgrep --test rules/`),
   each with lines that must match and lines that must not.
-- Scan of both builds with the 10 rules: 1.5 s.
+- Scan of both builds with the 10 rules: 1.6 s.
 - Unit tests: 8 of 8.
-- Whole check (all five steps): 7.5 s.
 
 The vulnerable build has 11 findings for 10 rules because the weak hash
 appears twice: once where the login checks it and once where the seed data
@@ -61,6 +60,17 @@ flagged.
 
 The rules are local files. The scan runs with `--metrics=off` and does
 not use the Semgrep registry.
+
+## See it run
+
+`python tools/see_it_run.py` (needs Docker, Playwright and Chrome) runs `tools/check.py` in the `python:3.13`
+image, so the vulnerable build only ever runs inside the container, and checks the numbers above from its output
+and from `results/`. Then it opens the results page in Chrome: ten rows, every exploit red on the vulnerable
+build and green on the fixed one, every write-up link pointing at a file that exists, no script errors. On
+2026-12-11 on a Windows laptop: 9 of 9. It runs on every push in GitHub Actions, which then publishes the page.
+`python tools/see_it_run.py https://lukascs.github.io/damn-vulnerable-guild/` checks the published page.
+
+![Results page](docs/results.png)
 
 ## Run it
 
